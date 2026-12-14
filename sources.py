@@ -12,7 +12,6 @@ import numpy as np
 from openpyxl import load_workbook
 from scipy import stats
 from scipy.optimize import linear_sum_assignment
-
 from support import ROOT, source
 
 DIGESTS = {

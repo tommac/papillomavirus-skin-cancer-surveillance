@@ -1,10 +1,9 @@
 """Rebuild aggregate outputs with no internet connection."""
 
 import numpy as np
-from scipy.stats import t
-
 from charts import count_plot, interval_plot
 from field_limits import sensitivity
+from scipy.stats import t
 from sources import ARMS, andresen, immune, rebuild
 from support import main, table
 

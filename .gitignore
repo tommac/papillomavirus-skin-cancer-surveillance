@@ -37,3 +37,6 @@
 !/results/horizons.csv
 !/results/omit_one.csv
 !/results/variance.csv
+!/decompose.py
+!/results/entry_bounds.csv
+!/data/entry_bounds.json

@@ -138,6 +138,36 @@ class Check(TestCase):
                 self.assertAlmostEqual(float(row["minimum"]), (total - hi) / 90)
                 self.assertAlmostEqual(float(row["maximum"]), (total - lo) / 90)
 
+    def test_aligned_entry_bounds(self):
+        from decompose import aggregate, check, dp
+
+        rows = check()
+        self.assertEqual(
+            rows,
+            [
+                ["week3", 120, -20, 140, 500, 810, -380, 930, 12, 0],
+                ["shared", 352, -55, 407, 1826, 3761, -1474, 4113, 36, 0],
+            ],
+        )
+        # A tie at the lower cost bound: 35 transitions counted ten
+        # times and one counted twice. No replacement counts more than ten.
+        slots = dict(
+            json.loads((ROOT / "data/entry_bounds.json").read_text())["shared"][
+                "colonized"
+            ]["slots"]
+        )
+        self.assertTrue(slots[10] >= 35 and slots[2] >= 1)
+        self.assertEqual(35 * 10 + 2, 352)
+        self.assertLess(35 * max(slots), 352)
+        # A transition is shared across pairs. With all weights 2, a
+        # weighted total of 1 is impossible even when the capacity is large.
+        self.assertEqual(dp([[2, 2]]), {0: 0, 2: 1, 4: 2})
+        self.assertEqual(dp([]), {0: 0})
+        ex = aggregate([[1, 1, 2]], [[1, 1], [1, 1, 1]])["shared"]
+        self.assertEqual(
+            ex["colonized"], {"entries": 1, "losses": 0, "slots": [[1, 1], [2, 1]]}
+        )
+
     def test_reference_distributions(self):
         rows = results("permutations")
         self.assertEqual(len(rows), 3)

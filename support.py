@@ -67,6 +67,10 @@ def main(rebuild, analyze):
             )
         print("Source-level reconstruction matched.")
         data = fresh
+    from decompose import check
+
+    check(opts.sources, write=not opts.check)
+    print("Post-detection entry bounds checked separately.")
     files = analyze(data)
     for path, s in files.items():
         dst = ROOT / path

@@ -5,9 +5,8 @@ from itertools import combinations, product
 from unittest import TestCase
 
 import numpy as np
-from scipy import stats
-
 from reproduce import bounds, estimate, kernel_variance
+from scipy import stats
 from sources import (
     andresen,
     duration_summary,
@@ -107,3 +106,22 @@ class TestAnalysis(TestCase):
         eleven, twelve = sensitivity(andresen())
         self.assertGreater(eleven[1], 0)
         self.assertLess(twelve[1], 0)
+
+
+class TestEntryBounds(TestCase):
+    def test_exhaustive_toy_histories(self):
+        from itertools import product
+
+        from decompose import bounds, dp
+
+        slots = [[3, 2], [5, 1]]
+        feasible = {}
+        for a, b in product(range(3), range(2)):
+            x = 3 * a + 5 * b
+            feasible[x] = min(a + b, feasible.get(x, 99))
+        self.assertEqual(dp(slots), feasible)
+        c = {"entries": 0, "losses": 0, "slots": [[2, 2]]}
+        s = {"entries": 1, "losses": 0, "slots": []}
+        self.assertIsNone(bounds({"sham": s, "colonized": c})[-2])
+        s["slots"] = [[3, 1]]
+        self.assertEqual(bounds({"sham": s, "colonized": c})[-2:], [3, 3])

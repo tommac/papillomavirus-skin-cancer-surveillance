@@ -1,0 +1,3 @@
+window,entries_gap,losses_gap,net_gap,capacity_colonized,capacity_sham,min_gap,max_gap,min_replacements_to_tie,extra_sham_weight_at_min
+week3,120,-20,140,500,810,-380,930,12,0
+shared,352,-55,407,1826,3761,-1474,4113,36,0

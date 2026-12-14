@@ -28,7 +28,7 @@ python3.12 -m venv .venv
 .venv/bin/python reproduce.py --check
 ```
 
-The default check regenerates twelve CSV files and two SVG figures in memory from the included aggregate statistics and the attributed 2026 extract. Run without `--check` to write them. The workflow runs without network access after installation.
+The default check checks thirteen CSV files and two SVG figures from the included aggregate statistics and the attributed 2026 extract. Run without `--check` to write them. The workflow runs without network access after installation.
 
 For **source-level reproduction**, obtain the three source workbooks under their respective terms using [DATA.md](DATA.md). The following command also reconstructs every entry in the aggregate input, including the whole-animal permutations, and checks the licensed extract against the original workbook.
 
@@ -50,3 +50,5 @@ Original code is available under the [MIT license](LICENSE). Numerical material 
 ## Offline journal check
 
 Run `python -S -B verify.py` with Python 3.12 and its standard library. This checks the contrasts from aggregate moments, verifies the intervals by numerical integration and checks the label-reassignment arithmetic, turnover limits and microscopy counts. It also checks the duration, deletion and interaction calculations from summary inputs. Rebuilding the weekly trajectories and enumerating the label assignments requires the separate source-level run described above. The v1.0.0 archive contains the underlying analysis.
+
+The same reproduction commands also check [post-detection entry bounds](results/entry_bounds.csv) separately. With the shared window, as few as 36 hypothetical replacements could equalize weighted entries. See [Methods](METHODS.md) for how comparisons reuse physical transitions across pairs. To check this calculation on its own run `python decompose.py` with optional `--sources /path/to/workbooks`.
