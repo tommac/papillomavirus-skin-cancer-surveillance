@@ -1,0 +1,3 @@
+contrast,sum_squares,residual_ss,residual_ms,row_part,column_part,projection,subtraction,corrected
+shared,3605,150.09,1.85296296,0.88845556,1.10978889,1.99824444,0.01852963,1.97971481
+after_four,2161,150.09,1.85296296,0.91601111,0.52623333,1.44224444,0.01852963,1.42371481

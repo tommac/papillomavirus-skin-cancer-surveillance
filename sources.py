@@ -2,13 +2,17 @@
 
 import csv
 from collections import defaultdict
+from decimal import Decimal
 from io import BytesIO
 from itertools import combinations, product
+from xml.etree import ElementTree
+from zipfile import ZipFile
 
 import numpy as np
 from openpyxl import load_workbook
 from scipy import stats
 from scipy.optimize import linear_sum_assignment
+
 from support import ROOT, source
 
 DIGESTS = {
@@ -23,6 +27,31 @@ def book(folder, i):
     return load_workbook(BytesIO(data), data_only=True)
 
 
+def check_field_precision(raw, rows):
+    """Compare all decimal strings and binary64 values in the pinned Fig. 1J sheet."""
+    with ZipFile(BytesIO(raw)) as archive:
+        sheet = ElementTree.fromstring(archive.read("xl/worksheets/sheet4.xml"))
+    values = {
+        cell.attrib["r"]: cell.findtext("{*}v") for cell in sheet.findall(".//{*}c")
+    }
+    diffs = []
+    for row in rows:
+        if row["panel"] == "1J":
+            x, y = values[row["cell"]], row["value"]
+            if float(x) != float(y):
+                raise ValueError("Figure 1J value differs after binary64 parsing")
+            diffs.append(abs(Decimal(x) - Decimal(y)))
+    if (len(diffs), sum(v != 0 for v in diffs), max(diffs)) != (
+        116,
+        78,
+        Decimal("8e-16"),
+    ):
+        raise ValueError("Figure 1J decimal precision audit changed")
+    print(
+        "Fig. 1J: 116/116 equal in binary64, 78 XML decimal differences, maximum 8e-16 percentage points."
+    )
+
+
 def andresen(folder=None):
     with (ROOT / "data/andresen.csv").open(newline="") as f:
         rows = list(csv.DictReader(f))
@@ -33,6 +62,8 @@ def andresen(folder=None):
             "a32bfb6b5771763d22c61b4ce73a50ab7f9abb676768937535d161c299b444ee",
         )
         wb = load_workbook(BytesIO(raw), data_only=True)
+        assert wb.sheetnames[3] == "Fig. 1J"
+        check_field_precision(raw, rows)
         actual = []
         for panel, labels in [
             ("1D", ("U_depl", "U_ctrl")),
@@ -133,6 +164,39 @@ def moments(a):
     return [len(a), int(sum(a)), int(sum(x * x for x in a))]
 
 
+def duration_summary(paths, m):
+    """Store group counts and sums, without individual rows or assignments."""
+    c, s = np.split(np.array([len(p) - 1 for p in paths]), [m])
+    elapsed = np.minimum.outer(c, s)
+    shared = net_kernel(paths)[:m, m:]
+    assert elapsed.min() == 3
+    rows = []
+    for k in range(3, int(elapsed.max()) + 1):
+        mask = elapsed == k
+        capped = net_kernel(paths, cap=k + 1)[:m, m:]
+        rows.append(
+            [
+                k,
+                int(mask.sum()),
+                int(mask.any(axis=1).sum()),
+                int(mask.any(axis=0).sum()),
+                int(shared[mask].sum()),
+                int(capped.sum()),
+            ]
+        )
+    return rows
+
+
+def kernel_summary(h):
+    """Squared cell sum and range of totals removed by deleting a single animal."""
+    return {
+        "squares": int((h * h).sum()),
+        "omitted_sums": [
+            [int(t.min()), int(t.max())] for t in (h.sum(axis=1), h.sum(axis=0))
+        ],
+    }
+
+
 def rebuild(folder):
     andresen(folder)
     w = book(folder, 4)
@@ -160,11 +224,13 @@ def rebuild(folder):
         endpoints[label] = [moments(a[:10]), moments(a[10:])]
     matrix = net_kernel(paths)
     contrasts = []
+    diagnostics = {}
     for label, mat in [
         ("shared", matrix),
         ("after_four", matrix - net_kernel(paths, 4)),
     ]:
         h = mat[:10, 10:]
+        diagnostics[label] = kernel_summary(h)
         assignment = [
             int(h[linear_sum_assignment(h, maximize=m)].sum()) for m in [False, True]
         ]
@@ -187,6 +253,18 @@ def rebuild(folder):
     xpc = []
     for panel, kind in [("5k", "any"), ("5l", "invasive")]:
         sheet = wb["Extended Data Fig. " + panel]
+        assert (
+            sheet["B3"].value
+            == {
+                "any": "Time to tumor (papilloma and cancer) onset (wk)",
+                "invasive": "Time to cancer onset (wk)",
+            }[kind]
+        )
+        assert [v.value for v in sheet["B4:D4"][0]] == [
+            "Weeks post DMBA",
+            "MmuPV1/DMBA-UV",
+            "Sham/DMBA-UV",
+        ]
         for t in [25, 30]:
             row = [kind, t]
             for col, rr in [("C", range(5, 20)), ("D", range(20, 33))]:
@@ -215,4 +293,6 @@ def rebuild(folder):
         "turnover": level,
         "xpc": xpc,
         "cd8_2019": immune(groups),
+        "durations": duration_summary(paths, 10),
+        "diagnostics": diagnostics,
     }

@@ -64,6 +64,80 @@ class Check(TestCase):
                 point = (float(r[key]) - diff) / sqrt(sum(parts))
                 self.assertAlmostEqual(t_cdf(point, df), probability, places=7)
 
+    def test_duration_and_truncation(self):
+        groups = DATA["durations"]
+        self.assertEqual([g[0] for g in groups], list(range(3, 13)))
+        self.assertEqual([g[1] for g in groups], [10, 0, 0, 0, 10, 45, 5, 26, 2, 2])
+        self.assertEqual(
+            [g[5] for g in groups], [140, 135, 205, 257, 319, 313, 385, 409, 409, 407]
+        )
+        self.assertEqual(sum(g[4] for g in groups), 407)
+        self.assertEqual(sum(g[4] for g in groups if g[0] in (8, 10)), 310)
+        exact = [g for g in groups if g[1]]
+        for row, (k, n, c, s, total, _) in zip(
+            results("durations"), exact, strict=True
+        ):
+            self.assertTrue(max(c, s) <= n <= c * s)
+            self.assertEqual(
+                list(map(int, list(row.values())[:5])), [k, n, c, s, total]
+            )
+            self.assertAlmostEqual(float(row["mean"]), total / n)
+            self.assertAlmostEqual(float(row["contribution"]), total / 100)
+        cum = 0
+        for row, (k, _, _, _, _, total) in zip(
+            results("horizons"), groups, strict=True
+        ):
+            self.assertEqual(int(row["cap_weeks"]), k)
+            self.assertEqual(
+                int(row["pairs_reaching_cap"]), sum(g[1] for g in groups if g[0] >= k)
+            )
+            cum += float(row["increment"])
+            self.assertAlmostEqual(cum, total / 100)
+            self.assertAlmostEqual(float(row["capped_mean"]), total / 100)
+
+    def test_interaction_and_deletions(self):
+        omissions = results("omit_one")
+        self.assertEqual(len(omissions), 6)
+        for r, (label, a, b, _), q in zip(
+            results("variance"), DATA["contrasts"], (3605, 2161), strict=True
+        ):
+            self.assertEqual(r["contrast"], label)
+            extra = DATA["diagnostics"][label]
+            self.assertEqual(extra["squares"], q)
+            total = a[1]
+            # Partition the centered sum of squares into row, column
+            # and residual terms, independently of reproduce.py.
+            between = [ss / 10 - total**2 / 100 for _, _, ss in (a, b)]
+            rss = q - total**2 / 100 - sum(between)
+            self.assertAlmostEqual(rss, 150.09)
+            proj = sum(between) / 900
+            metrics = [
+                q,
+                rss,
+                rss / 81,
+                between[0] / 900,
+                between[1] / 900,
+                proj,
+                rss / 8100,
+                proj - rss / 8100,
+            ]
+            for col, x in zip(list(r.values())[1:], metrics, strict=True):
+                self.assertAlmostEqual(float(col), x)
+            ranges = extra["omitted_sums"]
+            for arm, (lo, hi) in zip(
+                ("colonized", "sham", "either"),
+                ranges + [[min(v[0] for v in ranges), max(v[1] for v in ranges)]],
+                strict=True,
+            ):
+                (row,) = [
+                    v
+                    for v in omissions
+                    if v["contrast"] == label and v["omitted_arm"] == arm
+                ]
+                self.assertEqual(int(row["deletions"]), 20 if arm == "either" else 10)
+                self.assertAlmostEqual(float(row["minimum"]), (total - hi) / 90)
+                self.assertAlmostEqual(float(row["maximum"]), (total - lo) / 90)
+
     def test_reference_distributions(self):
         rows = results("permutations")
         self.assertEqual(len(rows), 3)

@@ -30,3 +30,26 @@ H(i,j) = [sham(j,L−1) − sham(j,0)] − [colonized(i,L−1) − colonized(i,0
 In summary.json, endpoints have triples of sample size, sum and sum of squares, colonized then sham. Contrasts have the same triples for row and column totals, then optimal assignment sums. Permutations store the observed cross-group sum, sum over all allocations, extreme count and total. Divide cross-group sums by 100 for a mean. Turnover holds minimum and replacement capacity by arm. XPC stores events, unresolved cases and denominator by arm. CD8 entries hold scale, estimate, interval and omission diagnostics.
 
 The default replay uses the stored moments and enumeration summaries. The source-level run additionally derives those inputs from the journal workbooks. No pooled effect or multiplicity-adjusted confirmatory result is claimed.
+
+## Shared duration and sensitivity analyses
+
+For the observed cohort, the 100-pair mean is descriptive. The model underlying the intervals imagines repeated independent draws of animals within each arm, with independent arms and the same selection and observation rules. Fixed-window targets are differences of marginal means of those endpoints. The shared-duration target is the expectation of H for independent draws of one animal from each selected population. Selection, unknown housing and experimental clustering may compromise these assumptions.
+
+- [durations.csv](results/durations.csv) partitions the 100 cells by elapsed duration d = L − 1. It counts distinct animals within each stratum. An animal can contribute in several strata. The contribution is the sum in that stratum divided by 100. Only nonempty strata appear.
+- [horizons.csv](results/horizons.csv) compares net changes through min(k, d) for each pair. Shorter pairs retain their last comparison in the 100-pair denominator. The first increment spans detection through week three. Thereafter the increment is the change since the previous cap. Only pairs with d ≥ k can contribute to this change. The sequence has overlapping observations and cannot date a biological effect.
+- [omit_one.csv](results/omit_one.csv) deletes one whole row or column at a time and divides the remaining sum by 90. Each stratum gives a range of the ten estimates, with an overall range across all 20 deletions. These are sensitivity ranges.
+
+In summary.json each durations row gives k, the number of pairs with d = k, the numbers of distinct colonized and sham mice in those pairs, the sum of their contrasts and the sum across **all** pairs at cap k. The diagnostics entries give the sum of squared cell contrasts and the extrema of the row and column totals, respectively.
+
+## Crossed-kernel variance
+
+Write m and n for the row and column counts, T for the sum of the contrasts, Q for their sum of squares and R and C for the sums of squared row totals and squared column totals. The doubly centered sum of squares and its mean square are
+
+```text
+SS = Q − R/n − C/m + T²/(mn)
+MS = SS / [(m−1)(n−1)]
+```
+
+Under the sampling assumptions above, decompose each kernel into its mean, centered conditional means given the row and column animal, and a residual with zero conditional mean given either animal. Different residual cells are uncorrelated even when they share one animal. Denote the three component variances by A, B and W. Then the grand mean has variance A/m + B/n + W/(mn). The row and column projection terms have expectations A/m + W/(mn) and B/n + W/(mn). Double centering removes both main effects. Since the residual covariance matrix is W times the identity and the centering projection has rank (m−1)(n−1), MS estimates W without bias.
+
+[variance.csv](results/variance.csv) subtracts MS/(mn) from the projection variance. The archived intervals in estimates.csv retain their original approximation. The subtraction is a variance diagnostic and makes no claim of exact interval coverage. Removing the net change at visit four subtracts an additive matrix, giving identical residuals in the two rows. The nonadditive unit test enumerates all independent draws with replacement of two and three animals from two small synthetic populations and checks the variance identity against the exact sampling variance.

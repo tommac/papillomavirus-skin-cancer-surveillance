@@ -33,3 +33,7 @@
 !/field_limits.py
 !/results/hypothetical_fields.csv
 !/verify.py
+!/results/durations.csv
+!/results/horizons.csv
+!/results/omit_one.csv
+!/results/variance.csv

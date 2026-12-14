@@ -1,9 +1,10 @@
 """Rebuild aggregate outputs with no internet connection."""
 
 import numpy as np
+from scipy.stats import t
+
 from charts import count_plot, interval_plot
 from field_limits import sensitivity
-from scipy.stats import t
 from sources import ARMS, andresen, immune, rebuild
 from support import main, table
 
@@ -31,8 +32,88 @@ def bounds(c, cm, nc, s, sm, ns):
     return s / ns - (c + cm) / nc, (s + sm) / ns - c / nc
 
 
+def kernel_variance(rows, cols, squares):
+    """Crossed-kernel ANOVA using cell squares and marginal totals."""
+    m, total, row_ss = rows
+    n, col_total, col_ss = cols
+    assert m > 1 and n > 1 and total == col_total
+    # Scale by m*n so the integer cancellation is exact.
+    numer = m * n * squares - m * row_ss - n * col_ss + total**2
+    assert numer >= 0
+    residual_ss = numer / (m * n)
+    ms = residual_ss / ((m - 1) * (n - 1))
+    row_part = (m * row_ss - total**2) / ((m - 1) * (m * n) ** 2)
+    col_part = (n * col_ss - total**2) / ((n - 1) * (m * n) ** 2)
+    projection = row_part + col_part
+    correction = ms / (m * n)
+    return [
+        squares,
+        residual_ss,
+        ms,
+        row_part,
+        col_part,
+        projection,
+        correction,
+        projection - correction,
+    ]
+
+
+def diagnostics(d):
+    sections, caps, omissions, variances = [], [], [], []
+    name, rows, cols, _ = d["contrasts"][0]
+    assert name == "shared"
+    pairs = rows[0] * cols[0]
+    available = pairs
+    previous = 0
+    for k, count, colonized, sham, total, capped in d["durations"]:
+        if count:
+            sections.append(
+                [k, count, colonized, sham, total, total / count, total / pairs]
+            )
+        caps.append([k, available, capped / pairs, (capped - previous) / pairs])
+        previous = capped
+        available -= count
+    assert available == 0 and previous == sum(r[4] for r in sections) == rows[1]
+    for name, a, b, _ in d["contrasts"]:
+        info = d["diagnostics"][name]
+        variances.append([name, *kernel_variance(a, b, info["squares"])])
+        spans = []
+        for arm, (low, high), m in zip(
+            ("colonized", "sham"), info["omitted_sums"], (a[0], b[0]), strict=True
+        ):
+            n = pairs - pairs // m
+            span = [(a[1] - high) / n, (a[1] - low) / n]
+            omissions.append([name, arm, m, *span])
+            spans.append(span)
+        omissions.append(
+            [
+                name,
+                "either",
+                a[0] + b[0],
+                min(x[0] for x in spans),
+                max(x[1] for x in spans),
+            ]
+        )
+    return {
+        "results/durations.csv": table(
+            "elapsed_weeks pairs distinct_colonized distinct_sham sum mean contribution",
+            sections,
+        ),
+        "results/horizons.csv": table(
+            "cap_weeks pairs_reaching_cap capped_mean increment", caps
+        ),
+        "results/omit_one.csv": table(
+            "contrast omitted_arm deletions minimum maximum", omissions
+        ),
+        "results/variance.csv": table(
+            "contrast sum_squares residual_ss residual_ms row_part column_part projection subtraction corrected",
+            variances,
+        ),
+    }
+
+
 def analyze(d):
-    out = {}
+    out = diagnostics(d)
     endpoints = {k: estimate(*d["endpoints"][k]) for k in sorted(d["endpoints"])}
     for k, a, b, span in d["contrasts"]:
         endpoints[k] = estimate(a, b, True)

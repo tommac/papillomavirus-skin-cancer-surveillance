@@ -1,13 +1,22 @@
 """Check arithmetic independently of the published source files."""
 
 import json
-from itertools import combinations
+from itertools import combinations, product
 from unittest import TestCase
 
 import numpy as np
-from reproduce import bounds, estimate
 from scipy import stats
-from sources import andresen, interaction, moments, net_kernel, permutation
+
+from reproduce import bounds, estimate, kernel_variance
+from sources import (
+    andresen,
+    duration_summary,
+    interaction,
+    kernel_summary,
+    moments,
+    net_kernel,
+    permutation,
+)
 from support import ROOT
 
 DATA = json.loads((ROOT / "data/summary.json").read_text())
@@ -46,6 +55,37 @@ class TestAnalysis(TestCase):
         np.testing.assert_allclose(v, [np.mean(h) - np.mean(g), ci.low, ci.high])
         self.assertAlmostEqual(estimate(*DATA["contrasts"][0][1:3], True)[0], 4.07)
         self.assertAlmostEqual(estimate(*DATA["endpoints"]["four_visits"])[0], 1.4)
+
+    def test_nonadditive_variance(self):
+        # Unequal sample sizes. Enumerate every iid draw with replacement
+        # from two equiprobable trajectories per arm, including tied samples.
+        population = net_kernel([[1, 2], [2, 4, 9], [2, 0, 6], [3, 5, 6]])[:2, 2:]
+        samples, projections, corrected = [], [], []
+        for a in product(range(2), repeat=2):
+            for b in product(range(2), repeat=3):
+                h = population[np.ix_(a, b)]
+                r = h - h.mean(axis=1, keepdims=True) - h.mean(axis=0) + h.mean()
+                info = kernel_variance(
+                    moments(h.sum(1)), moments(h.sum(0)), kernel_summary(h)["squares"]
+                )
+                self.assertAlmostEqual(info[1], np.sum(r**2))
+                samples.append(h.mean())
+                projections.append(info[-3])
+                corrected.append(info[-1])
+        self.assertGreater(np.mean(projections), np.var(samples))
+        self.assertAlmostEqual(np.mean(corrected), np.var(samples))
+
+    def test_duration_horizon(self):
+        paths = [[1, 2, 3, 4], [2, 3, 4, 6, 9], [4, 3, 8, 11, 15], [1, 3, 4, 6, 9, 10]]
+        rows = duration_summary(paths, 2)
+        self.assertEqual(rows, [[3, 2, 1, 2, 6, 10], [4, 2, 1, 2, 5, 11]])
+        for cap, _, _, _, _, total in rows:
+            # Recalculate from the timelines without net_kernel.
+            vals = []
+            for c, s in product(paths[:2], paths[2:]):
+                end = min(len(c) - 1, len(s) - 1, cap)
+                vals.append((s[end] - s[0]) - (c[end] - c[0]))
+            self.assertEqual(total, sum(vals))
 
     def test_invasive_bounds(self):
         a = next(r for r in DATA["xpc"] if r[:2] == ["invasive", 30])
