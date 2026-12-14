@@ -168,6 +168,35 @@ class Check(TestCase):
             ex["colonized"], {"entries": 1, "losses": 0, "slots": [[1, 1], [2, 1]]}
         )
 
+    def test_joint_entry_bounds(self):
+        # Independent extrema via deficits. Force the extra colonized slots
+        # first, then add one pair of replacements at a time when beneficial.
+        groups = json.loads((ROOT / "data/entry_bounds.json").read_text())["shared"]
+        c, s = (groups[k] for k in ("colonized", "sham"))
+        a, b = ([10 - w for w, n in arm["slots"] for _ in range(n)] for arm in (c, s))
+        self.assertEqual((len(a), len(b), sum(a)), (197, 522, 144))
+        base = s["entries"] - c["entries"]
+        self.assertEqual(base, 352)
+        self.assertEqual(sum(x == 0 for x in a), 161)
+        rows = results("joint_entries")
+        self.assertEqual(len(rows), 2)
+        for r, gap, limits in zip(
+            rows, (56, 52), ((-1032, -64), (-1012, -24)), strict=True
+        ):
+            self.assertEqual(int(r["extra_colonized_to_tie"]), gap)
+            self.assertEqual(int(r["sham_min"]) - int(r["colonized_min"]), gap)
+            # Upper witness includes all nonzero colonized deficits and no sham.
+            high = base - 10 * gap + sum(a)
+            # To minimize, take smallest colonized and largest sham deficits.
+            ordered = sorted(a)
+            gains = (y - x for x, y in zip(ordered[gap:], sorted(b, reverse=True)))
+            low = base - 10 * gap + sum(ordered[:gap]) - sum(max(0, z) for z in gains)
+            self.assertEqual((low, high), limits)
+            self.assertEqual((int(r["weighted_min"]), int(r["weighted_max"])), limits)
+            self.assertEqual(
+                (float(r["mean_min"]), float(r["mean_max"])), (low / 100, high / 100)
+            )
+
     def test_reference_distributions(self):
         rows = results("permutations")
         self.assertEqual(len(rows), 3)

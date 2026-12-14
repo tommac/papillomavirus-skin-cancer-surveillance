@@ -40,3 +40,5 @@
 !/decompose.py
 !/results/entry_bounds.csv
 !/data/entry_bounds.json
+!/joint.py
+!/results/joint_entries.csv

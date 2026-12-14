@@ -13,6 +13,8 @@ These data cannot identify individual lesion histories, biological initiation, i
 
 ## Revision analyses
 
+The [entry bounds](results/entry_bounds.csv) allow equal entries after detection under either follow-up rule considered separately. The [joint analysis](results/joint_entries.csv) rules out equality under both rules for the same lesion history. If all mice contribute their entire post-detection follow-up and the two groups tie, the sham-minus-colonized entry difference over equal follow-up within pairs is at most −0.24 per pair. This follows from unequal observation weights. It does not identify which group actually had more entries.
+
 Eight and ten elapsed weeks account for 71 of the 100 pairs and contribute 3.10 of the 4.07 lesions. The [duration breakdown](results/durations.csv) groups pairs by actual follow-up. The [truncation path](results/horizons.csv) instead retains all pairs and progressively extends the maximum follow-up. The estimate ranged from 3.56 to 4.62 after [omitting one animal](results/omit_one.csv). The [variance analysis](results/variance.csv) separates the interaction component in the projection estimate.
 
 This checkout extends [the archived software](https://doi.org/10.5281/zenodo.25170277) at commit `d574781d2bf5c2f1846f49be51d29dcc8aee0dbb`. The [initial paper](https://certxiv.org/abs/certxiv:2612.00087v1) used the later verifier commit `37d71b56053adbeeb0db1a2f3d870e88e05afa95`. The DOI and CITATION.cff describe the archive. For the revision analyses, record the current commit separately with `git rev-parse HEAD`.
@@ -28,7 +30,7 @@ python3.12 -m venv .venv
 .venv/bin/python reproduce.py --check
 ```
 
-The default check checks thirteen CSV files and two SVG figures from the included aggregate statistics and the attributed 2026 extract. Run without `--check` to write them. The workflow runs without network access after installation.
+The default run checks fourteen CSV files and two SVG figures from the included aggregate statistics and the attributed 2026 extract. Run without `--check` to write them. The workflow runs without network access after installation.
 
 For **source-level reproduction**, obtain the three source workbooks under their respective terms using [DATA.md](DATA.md). The following command also reconstructs every entry in the aggregate input, including the whole-animal permutations, and checks the licensed extract against the original workbook.
 

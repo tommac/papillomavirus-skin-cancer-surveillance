@@ -5,8 +5,9 @@ from itertools import combinations, product
 from unittest import TestCase
 
 import numpy as np
-from reproduce import bounds, estimate, kernel_variance
 from scipy import stats
+
+from reproduce import bounds, estimate, kernel_variance
 from sources import (
     andresen,
     duration_summary,
@@ -125,3 +126,22 @@ class TestEntryBounds(TestCase):
         self.assertIsNone(bounds({"sham": s, "colonized": c})[-2])
         s["slots"] = [[3, 1]]
         self.assertEqual(bounds({"sham": s, "colonized": c})[-2:], [3, 3])
+
+    def test_two_windows_exhaustive(self):
+        from itertools import product
+
+        from joint import conditioned_bounds
+
+        c, s = [0, 2, 3, 3], [1, 1, 3]
+        for gap in range(-len(s), len(c) + 1):
+            feasible = [
+                7 + sum(a * b for a, b in zip(s, y)) - sum(a * b for a, b in zip(c, x))
+                for x in product((0, 1), repeat=len(c))
+                for y in product((0, 1), repeat=len(s))
+                if sum(x) - sum(y) == gap
+            ]
+            self.assertEqual(
+                conditioned_bounds(gap, 7, c, s), (min(feasible), max(feasible))
+            )
+        with self.assertRaises(ValueError):
+            conditioned_bounds(5, 7, c, s)

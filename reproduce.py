@@ -1,9 +1,11 @@
 """Rebuild aggregate outputs with no internet connection."""
 
 import numpy as np
+from scipy.stats import t
+
 from charts import count_plot, interval_plot
 from field_limits import sensitivity
-from scipy.stats import t
+from joint import joint_outputs
 from sources import ARMS, andresen, immune, rebuild
 from support import main, table
 
@@ -113,6 +115,7 @@ def diagnostics(d):
 
 def analyze(d):
     out = diagnostics(d)
+    out["results/joint_entries.csv"] = joint_outputs(d)
     endpoints = {k: estimate(*d["endpoints"][k]) for k in sorted(d["endpoints"])}
     for k, a, b, span in d["contrasts"]:
         endpoints[k] = estimate(a, b, True)
