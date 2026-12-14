@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the archived software version and the original studies listed in DATA.md."
+type: software
+title: "Papillomavirus and skin cancer surveillance in mice: lesion timing and burden analysis software"
+authors:
+  - family-names: Maciejewski
+    given-names: Tom
+version: "1.0.0"
+date-released: 2026-12-13
+doi: "10.5281/zenodo.25170277"
+repository-code: "https://github.com/tommac/papillomavirus-skin-cancer-surveillance"
+license: MIT
+keywords:
+  - cancer surveillance
+  - immunology
+  - reproducible research
+  - statistical software

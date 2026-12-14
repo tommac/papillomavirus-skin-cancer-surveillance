@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 266" role="img" aria-labelledby="title desc">
+<title id="title">Microscopy coverage</title><desc id="desc">Reported maximum of 60 fields in each group</desc>
+<rect width="880" height="266" rx="12" fill="#f6f9fb"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#132e43">
+<text x="32" y="44" font-size="26" font-weight="bold">Microscopy coverage</text>
+<text x="32" y="75" font-size="18" fill="#446478">Reported maximum of 60 fields in each group</text>
+<text x="32" y="122" font-size="18">Colonized</text>
+<rect x="243" y="104" width="511" height="24" rx="3" fill="#e0ebee"/>
+<rect x="243" y="104" width="432.38" height="24" rx="1" fill="#007768"/>
+<text x="844" y="122" text-anchor="end" font-size="19" font-weight="bold">55</text>
+<text x="32" y="174" font-size="18">Uninfected</text>
+<rect x="243" y="156" width="511" height="24" rx="3" fill="#e0ebee"/>
+<rect x="243" y="156" width="479.55" height="24" rx="1" fill="#a44920"/>
+<text x="844" y="174" text-anchor="end" font-size="19" font-weight="bold">61</text>
+<path d="M 714.69 92 v 104" stroke="#122c40" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="32" y="241" font-size="16" fill="#426077">Entries in Figure 1J  /  No animal-level inference</text></g></svg>
