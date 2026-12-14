@@ -1,0 +1,276 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,left=0.97in,right=0.97in,top=0.92in,bottom=0.90in,headheight=14pt,headsep=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\definecolor{ink}{RGB}{23,49,72}
+\definecolor{accent}{RGB}{0,100,102}
+\definecolor{pale}{RGB}{235,245,244}
+\definecolor{muted}{RGB}{71,92,108}
+\usepackage[colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=ink]{hyperref}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.14}
+\setlength{\tabcolsep}{4pt}
+\raggedbottom
+\newcommand{\heading}[1]{\par\medskip{\color{ink}\Large\bfseries\raggedright #1\par}\smallskip}
+\newcommand{\lead}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\keyline}[1]{\par\medskip\begingroup\setlength{\fboxsep}{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-16pt\relax}{\small\color{ink}#1}}\endgroup\par}
+\newcommand{\legend}[2]{\par{\small\color{muted}\textbf{#1.} #2\par}}
+\makeatletter
+\def\ps@proof{\def\@oddhead{\footnotesize\color{muted}\sffamily SKIN LESION BURDEN\hfil VERSION 2}\let\@evenhead\@oddhead\def\@oddfoot{\footnotesize\color{muted}\sffamily Tom Maciejewski\hfil 13 December 2026\hfil\thepage}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{proof}
+\title{Palpable skin lesions after first detection in papillomavirus-colonized mice}
+\author{Tom Maciejewski}
+\date{13 December 2026}
+\hypersetup{pdftitle={Palpable skin lesions after first detection in papillomavirus-colonized mice},pdfauthor={Tom Maciejewski},pdfsubject={Version 2}}
+\begin{document}
+\thispagestyle{plain}
+{\small\sffamily\bfseries\color{accent} QUANTITATIVE BIOLOGY \hfill VERSION 2}\par
+{\color{accent}\hrule height 1pt}
+\vspace{9pt}
+{\LARGE\bfseries\color{ink}\raggedright Palpable skin lesions after first detection in papillomavirus-colonized mice\par}
+\vspace{2pt}
+{\sffamily Tom Maciejewski \hfill 13 December 2026}\par
+\smallskip
+{\sffamily\bfseries\color{accent} Abstract}\par
+A lower skin lesion count could reflect fewer lesions becoming detectable, more lesions disappearing, or both. We reanalyzed 420 weekly counts from 10 wart-free mice colonized with mouse papillomavirus type 1 and 10 sham controls. For each cross-group pair, we compared changes from first detection over the shorter available follow-up. The net increase was 4.07 lesions greater in sham mice (approximate 95\% interval 1.10 to 7.04, assuming independent mice). Restricting follow-up to three weeks after detection, the longest interval common to all mice, reduced the difference to 1.40 ($-0.16$ to 2.96). The published counts lacked lesion identifiers. We therefore calculated how many lesions could have entered the count as others disappeared. Equal entry totals were possible over full follow-up or over paired windows, but no single history gave equality under both rules. If the groups had equal entries over full follow-up after detection, colonized mice would average at least 0.24 more entries per pair over the shared windows. Lower net burden can coexist with more entries and more exits. These counts cannot establish that antiviral memory prevented lesion initiation.
+
+\heading{What changes after the first lesion?}
+Strickley and colleagues found fewer skin tumors in a selected group of mice colonized with mouse papillomavirus type 1 (MmuPV1) than in sham controls \cite{strickley}. Their Figure 2 reports first detection, weekly counts and final burden. A mouse whose first lesion is detected late has less time to accumulate others. We asked how much of the observed difference remains when both mice in a comparison have had the same time since first detection.
+
+A second question concerns what a weekly count can reveal about surveillance. Two successive counts of three could represent the same three lesions, or three departures and three arrivals. The net change is zero in either case. We use the recorded counts to find the limits on those unobserved events, keeping a single history for each mouse across all comparisons.
+
+\keyline{\textbf{Scope.} The endpoint is a discrete lesion detectable by palpation. Entering the count does not date the origin of a clone. Leaving it does not establish immune clearance.}
+
+\newpage
+\heading{Study population and comparison}
+\lead{Source.} We used the source workbook for Figure 2b, cells C5--V25, of Strickley et al.\ \cite{strickley}. Rows cover weeks 5 through 25, with 21 observations per mouse. The Figure 2a--c legend identifies 10 wart-free MmuPV1-colonized SKH-1 mice and 10 sham mice in the combined chemical and ultraviolet carcinogenesis comparison. We excluded five colonized mice without that exposure. We checked each first positive week against panel 2a and each final count against 2c. All 20 mice had a positive count by week 22.
+
+The source Methods (Animal Studies and UV Carcinogenesis) describe age and sex matching, randomization wherever possible, biocontainment of infected animals and one observer counting discrete palpable lesions weekly. The legend mentions two experimental sets. We could not verify the allocation sequence, unit of randomization, blinding of weekly counts or cage and batch membership of individual mice. Selection for absence of warts could favor mice that already controlled infection well.
+
+\lead{Time origin.} Let $t_i$ be the first positive week for mouse $i$, $L_i=25-t_i$ the remaining weeks and $Y_i(u)$ its count $u$ weeks after detection. Write $\Delta_i(u)=Y_i(u)-Y_i(0)$. For colonized mouse $i$ and sham mouse $j$, define
+\[
+ d_{ij}=\min(L_i,L_j),\quad H_{ij}=\Delta_j(d_{ij})-\Delta_i(d_{ij}),\quad
+ \widehat\theta=\frac{1}{100}\sum_{i,j}H_{ij}.
+\]
+A mouse first detected at week 22 supplies three elapsed weeks to each comparison. A mouse first detected at week 15 supplies up to ten. Each mouse appears ten times. The comparison aligns elapsed time within a pair, while calendar weeks and initial burdens can differ. It estimates a difference in counts, measured in lesions per pair, without assuming a constant rate.
+
+\lead{Targets.} The primary result describes these 20 animals. For sampling intervals we posit independent draws of mice within and across arms under the same selection, detection and observation rules. The target for a shared window is the expectation of $H$ for one independent draw from each selected population. Fixed endpoints target the corresponding differences in marginal means. The added change after week three targets the expectation of $H_{ij}-[\Delta_j(3)-\Delta_i(3)]$. The mouse is our analysis unit. The 100 pairs are dependent \cite{lazic}. If housing or batches induce dependence, the intervals need not have their nominal coverage.
+
+\newpage
+\heading{How the observation window changes the result}
+At first detection sham mice averaged 1.7 lesions and colonized mice 1.3. The final difference of 6.20 comprises this initial 0.40 plus a 5.80 difference in subsequent net change. The latter gives each mouse all its remaining follow-up. Aligning time within pairs changes the difference to 4.07. Subtracting these estimates does not isolate a causal effect of later detection.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Endpoint & Sham & Colonized & Difference & 95\% interval\\
+\midrule
+First detection (week) & 15.1 & 16.4 & $-1.30$ & $-3.27$ to $0.67$\\
+Week 25 count & 10.3 & 4.1 & 6.20 & 2.69 to 9.71\\
+Change to week 25 & 8.6 & 2.8 & 5.80 & 2.45 to 9.15\\
+Change over three weeks & 2.2 & 0.8 & 1.40 & $-0.16$ to 2.96\\
+Change over shared follow-up & 6.64 & 2.57 & 4.07 & 1.10 to 7.04\\
+Additional change after week three & 4.44 & 1.77 & 2.67 & 0.13 to 5.21\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\legend{Table 1}{Sham minus colonized. The last two rows average over pairs. Three weeks means four visits including detection. All intervals are approximate and assume independent mice.}
+
+\lead{Progressive truncation.} To separate the early observations from later ones, we replaced $d_{ij}$ with $\min(k,d_{ij})$. All 100 pairs remain in each mean. Pairs that stop before $k$ retain their last comparison. Only pairs reaching week $k$ contribute to the change since the preceding cap.
+
+\begin{center}\sffamily\footnotesize\setlength{\unitlength}{1pt}\begin{picture}(440,137)
+\color{muted}
+\put(60,38){\makebox(0,0)[r]{0}}
+\put(69,38){\color{black!18}\line(1,0){366}}
+\put(60,74){\makebox(0,0)[r]{2}}
+\put(69,74){\color{black!18}\line(1,0){366}}
+\put(60,110){\makebox(0,0)[r]{4}}
+\put(69,110){\color{black!18}\line(1,0){366}}
+\put(60,24){\makebox(0,0)[r]{Weeks}}
+\put(60,7){\makebox(0,0)[r]{Pairs}}
+\put(76,38){\color{accent}\rule{21pt}{25.2pt}}
+\put(86.5,71.2){\makebox(0,0){1.40}}
+\put(86.5,24){\makebox(0,0){3}}
+\put(86.5,7){\makebox(0,0){100}}
+\put(115,38){\color{accent}\rule{21pt}{24.3pt}}
+\put(125.5,70.3){\makebox(0,0){1.35}}
+\put(125.5,24){\makebox(0,0){4}}
+\put(125.5,7){\makebox(0,0){90}}
+\put(154,38){\color{accent}\rule{21pt}{36.9pt}}
+\put(164.5,82.9){\makebox(0,0){2.05}}
+\put(164.5,24){\makebox(0,0){5}}
+\put(164.5,7){\makebox(0,0){90}}
+\put(193,38){\color{accent}\rule{21pt}{46.26pt}}
+\put(203.5,92.25999999999999){\makebox(0,0){2.57}}
+\put(203.5,24){\makebox(0,0){6}}
+\put(203.5,7){\makebox(0,0){90}}
+\put(232,38){\color{accent}\rule{21pt}{57.42pt}}
+\put(242.5,103.42){\makebox(0,0){3.19}}
+\put(242.5,24){\makebox(0,0){7}}
+\put(242.5,7){\makebox(0,0){90}}
+\put(271,38){\color{accent}\rule{21pt}{56.34pt}}
+\put(281.5,102.34){\makebox(0,0){3.13}}
+\put(281.5,24){\makebox(0,0){8}}
+\put(281.5,7){\makebox(0,0){80}}
+\put(310,38){\color{accent}\rule{21pt}{69.3pt}}
+\put(320.5,115.3){\makebox(0,0){3.85}}
+\put(320.5,24){\makebox(0,0){9}}
+\put(320.5,7){\makebox(0,0){35}}
+\put(349,38){\color{accent}\rule{21pt}{73.62pt}}
+\put(359.5,119.62){\makebox(0,0){4.09}}
+\put(359.5,24){\makebox(0,0){10}}
+\put(359.5,7){\makebox(0,0){30}}
+\put(388,38){\color{accent}\rule{21pt}{73.62pt}}
+\put(398.5,119.62){\makebox(0,0){4.09}}
+\put(398.5,24){\makebox(0,0){11}}
+\put(398.5,7){\makebox(0,0){4}}
+\put(427,38){\color{accent}\rule{21pt}{73.26pt}}
+\put(437.5,119.26){\makebox(0,0){4.07}}
+\put(437.5,24){\makebox(0,0){12}}
+\put(437.5,7){\makebox(0,0){2}}
+\end{picture}\end{center}
+\legend{Figure 1}{Mean difference in net change (lesions) by maximum elapsed weeks. The bottom row counts pairs reaching each cap. The last bar uses all shared follow-up.}
+
+The short common window allows a small reversal. The mean difference reached 4.09 when we capped follow-up at ten weeks. Just four pairs could contribute further change at eleven weeks and two at twelve. This comparison mixes follow-up lengths and cannot date the onset of an immune response.
+
+\newpage
+\heading{Which mice contribute to the difference?}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+Weeks & Pairs & Colonized & Sham & Sum of $H$ & Mean $H$ & Contribution\\
+\midrule
+3 & 10 & 1 & 10 & 12 & 1.20 & 0.12\\
+7 & 10 & 1 & 10 & 3 & 0.30 & 0.03\\
+8 & 45 & 8 & 10 & 148 & 3.29 & 1.48\\
+9 & 5 & 5 & 1 & 51 & 10.20 & 0.51\\
+10 & 26 & 5 & 6 & 162 & 6.23 & 1.62\\
+11 & 2 & 1 & 2 & 18 & 9.00 & 0.18\\
+12 & 2 & 1 & 2 & 13 & 6.50 & 0.13\\
+\midrule
+All & 100 & 10 & 10 & 407 & 4.07 & 4.07\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\legend{Table 2}{Pairs grouped by actual shared duration. Each contribution is the row sum divided by 100. Mice can appear in several rows. Durations with zero pairs are omitted.}
+
+Pairs with eight or ten shared weeks accounted for 71 of 100 comparisons and 3.10 of the 4.07 lesions. The largest row mean, 10.20 at nine weeks, involved only one sham mouse. These rows describe different subsets. The three-week row uses only the ten pairs ending there, while the first bar of Figure 1 uses every pair.
+
+\lead{Influence and pairing.} Deleting one animal removes a whole row or column, leaving 90 pairs. The mean ranged from 3.71 to 4.62 after omitting a colonized mouse and 3.56 to 4.60 after omitting a sham mouse. The additional change after week three ranged from 2.18 to 3.10 over all deletions. Each pair occurs in $9!$ of the $10!$ complete one-to-one pairings. Their average therefore equals 4.07. Minimizing and maximizing the sum over complete pairings gave means of 2.50 and 5.40. Neither range measures sampling uncertainty.
+
+\lead{Label sensitivity.} We reassigned whole trajectories, preserving ten mice per arm. We counted allocations at least as far from the mean of their own reference distribution as the observed 4.07. The unrestricted mean was zero (1,624/184,756, or 0.0088). Also preserving arm counts within first positive week gave 1.560 (64/900, or 0.0711). Preserving first week and first count jointly gave 1.877 (22/180, or 0.1222). Antisymmetry cancels within-arm pairs when summing reassigned rows of the full ordered comparison matrix. Exchangeability is unverified. Conditioning on outcomes that colonization may influence can introduce bias. These are descriptive sensitivity checks.
+
+\newpage
+\heading{From net change to individual lesion histories}
+For adjacent counts $a,b$, let $r$ lesions remain detectable at both visits. An entry is a lesion detectable at the second visit but absent from the first count. An exit is the converse. With $u=\min(a,b)-r$ and $x_+=\max(x,0)$,
+\[
+ \text{entries}=(b-a)_++u,\quad \text{exits}=(a-b)_++u,\quad
+ 0\leq u\leq\min(a,b).
+\]
+Each unit of $u$ is one unobserved replacement. For any integer in this range, retain $r$ current lesions and fill the other positions with entries. Repeating the construction realizes the chosen sequence without assuming persistent identities. This counts transitions between observations. A reappearance can count as an entry. Events entirely between visits cannot be counted.
+
+\lead{One history for every mouse.} A transition $t$ weeks after detection contributes to as many pairs as there are mice in the other arm with $L\geq t$. Denote this weight by $w$. All pairs sharing that transition must use the same $u$. Weighting each positive or negative increment by $w$ and dividing by 100 gives the minimum entries and exits per pair.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Window and group & Min. entries & Min. exits & Net & Max. replacements\\
+\midrule
+Three weeks, sham & 2.30 & 0.10 & 2.20 & 8.10\\
+Three weeks, colonized & 1.10 & 0.30 & 0.80 & 5.00\\
+Shared, sham & 6.92 & 0.28 & 6.64 & 37.61\\
+Shared, colonized & 3.40 & 0.83 & 2.57 & 18.26\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\legend{Table 3}{Entries and exits after the first positive visit. Each replacement increases both columns equally. Net change is invariant to their number.}
+
+The shared entry difference can be as low as $3.52-18.26=-14.74$ or as high as $3.52+37.61=41.13$. Both endpoints are attainable by exhausting the available replacements in just one arm. Equal entries are also feasible. In colonized mice alone, 35 replacements of weight ten and one of weight two add 352 weighted entries, closing the gap exactly. Fewer than 36 cannot do so because $w\leq10$. Through three weeks the corresponding minimum is 12. These are feasible histories, with no probabilities attached.
+
+\newpage
+\heading{Can one history yield equality under both rules?}
+Consider all follow-up after first detection, counting each transition once through week 25. The sums of positive increments are 89 in sham mice and 37 in colonized mice. These exclude the 17 and 13 lesions present at detection. Let $C$ and $S$ count physical replacements in colonized and sham mice. Full follow-up gives equal entries if $C-S=52$.
+
+Over shared windows a replacement can count fewer than ten times. Let $D_C$ and $D_S$ sum $10-w$ over the selected replacements in each arm. For the shared entry difference $G$ (sham minus colonized, in lesions per pair),
+\[
+ 100G=352-10(C-S)+D_C-D_S.
+\]
+The source counts permit up to 197 replacements in colonized mice and 522 in sham mice. Every opportunity contributes to at least one pair. In colonized mice the numbers at weights 2, 4, 6, 7 and 10 are 3, 2, 15, 16 and 161. In sham mice the numbers at weights 1, 5, 8, 9 and 10 are 63, 111, 70, 197 and 81. Thus
+\[
+ D_C\leq 3(8)+2(6)+15(4)+16(3)=144,\qquad D_S\geq 0.
+\]
+\keyline{\textbf{Consequence.} If full post-detection entries tie, $100G\leq352-520+144=-24$. The paired comparisons must then average at least 0.24 more entries in colonized mice. This bound is attained by using all 36 colonized opportunities of weight below ten, 16 of weight ten and no sham replacements.}
+
+\lead{Sharp limits.} For each feasible $S$ from zero to 145, choose the $S$ smallest sham weights and the $S+52$ largest colonized weights to minimize $G$. Reverse both choices to maximize it. Taking extrema over $S$ gives $-10.12$ and $-0.24$. For comparison, including first detections in the unweighted totals gives minima of 106 and 50. A tie then requires $C-S=56$ and the shared post-detection limits become $-10.32$ and $-0.64$.
+
+The distinction arises because the two rules count the same late transitions differently. Either rule alone permits equality. No history yields equality under both. In particular the data do not force the entry difference to have the same sign as the 4.07 net difference. In the history attaining $G=-0.24$, the corresponding exit difference is $-4.31$. The calculation assigns no likelihood to this history or cause to these exits.
+
+\newpage
+\heading{How much does pair dependence matter?}
+We used the two-sample projection approach \cite{hoeffding} and a Welch approximation \cite{welch}. Let $a$ and $b$ be the sample variances of row and column means, respectively, each divided by ten. Table 1 uses $\sqrt{a+b}$ and $9(a+b)^2/(a^2+b^2)$ degrees of freedom. For a fixed endpoint substitute the two sample variances of the mouse values divided by ten. The calculations assume independent animals. Similar projection estimators and the problem of double counting residual variance occur in comparisons of areas under receiver operating characteristic curves \cite{delong,xu}.
+
+For a pair of independent draws $X,Y$ with finite second moments, write
+\[
+ H=\theta+f(X)+g(Y)+e(X,Y),\qquad f(X)=E(H\mid X)-\theta,
+\]
+with $g$ defined analogously and $\theta=E(H)$. Each conditional mean of $e$ is zero. Distinct residual cells are uncorrelated even if they share one draw, by conditioning on that draw. With variances $A,B,W$ for the three centered terms, $\operatorname{Var}(\widehat\theta)=A/10+B/10+W/100$. Both $E(a)$ and $E(b)$ include $W/100$, so the sum counts it twice.
+
+\lead{Residual check.} Write $T$ for the sum of the cells, $Q$ for their sum of squares and $R,K$ for the sums of squared row and column totals. Double centering removes both main effects. Its projection has rank $9^2=81$ and the residual covariance is $W$ times the identity. An unbiased estimate of $W$ under these assumptions is
+\[
+ M=\{Q-R/10-K/10+T^2/100\}/81.
+\]
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Contrast & $T$ & $Q$ & $R$ & $K$ & $a+b$ & $M/100$ & Adjusted\\
+\midrule
+Shared & 407 & 3605 & 24561 & 26553 & 1.99824 & 0.01853 & 1.97971\\
+After week three & 267 & 2161 & 15373 & 11865 & 1.44224 & 0.01853 & 1.42371\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\legend{Table 4}{Estimated variances in squared lesions. Subtracting the additive three-week contrast leaves the same residual sum of squares, 150.09, and $M=1.85296$ in both rows.}
+
+The correction removes 0.93\% and 1.28\% of the respective variance estimates. We retain the original intervals for comparability. A small correction cannot validate independence or guarantee coverage with ten animals per arm.
+
+\newpage
+\heading{What can be inferred about surveillance?}
+The difference in burden extends beyond first detection. Its biological interpretation remains open. The role of papillomaviruses in skin cancer has been debated \cite{comment,reply}. Studies of highly mutated skin \cite{son} and immune recognition of mutant clones \cite{andresen} motivate the surveillance hypothesis. Papillomavirus-associated carcinogenesis under immunosuppression \cite{dorfer} cautions against extrapolation to other immune settings. Neither the group label nor absence of warts measures pre-existing memory in each mouse.
+
+\lead{Invasive disease.} In a separate XPC-deficient cohort, Extended Data Figure 5k--l \cite{strickley} distinguishes first tumor from first invasive cancer. In the panel (l) workbook, B3--D4 identify the endpoint, time and groups. F5--F6 code presence as one and absence as zero. We count a zero at week 30 as event-free through that visit. An earlier zero leaves the outcome unknown. Four of 13 sham and zero of 15 colonized mice had recorded invasive events. Three per arm had earlier censoring. Assigning unknown outcomes to opposite extremes gives $4/13-3/15$ to $7/13-0/15$, or 10.8 to 53.8 percentage points. These are bounds for that observed cohort alone. Competing deaths could exclude some completions. No lesion in the weekly series is linked to these events.
+
+\lead{Microscopy.} The Figure 1J legend in Andresen et al.\ \cite{andresen} specifies up to ten high-power fields per mouse and six mice per arm. The workbook has 55 entries under Infected and 61 under Uninfected. If one entry represents one field, the latter exceeds 60. All 116 values match the analysis extract exactly as binary64 numbers. Decimal strings differ for 78 entries by at most $8\times10^{-16}$ percentage points. Numerical precision cannot resolve the unit or identify the animal. We draw no animal-level inference from this panel.
+
+\lead{Discriminating evidence.} Longitudinal tracking can resolve the fate of individual lineages \cite{tracking}. A test of surveillance would also need evidence of the relevant local response before a lineage changes, with alternative explanations for lost detectability addressed. The present analysis is exploratory and uses published data with no new animal procedures.
+
+\lead{Reproduction.} The archived software \cite{software} is \texttt{d574781d2bf5}. Version 1 used \texttt{37d71b56053a}. The accompanying revision is \texttt{0d862321bfeb}. Its run record lists the three workbook hashes, commands and reconstructed outputs. The offline check starts from aggregates. Only the source run reconstructs trajectories.
+
+\newpage
+\heading{Research disclosures}
+{\small
+\lead{Authorship and interests.} Tom Maciejewski framed the question about antiviral memory and directed the scope of this secondary analysis. He is the founding editor of certXiv. He reports no external funding for this work and no other competing interests.
+
+\lead{AI assistance.} OpenAI ChatGPT and Codex assisted with literature searches, data extraction, statistical design, programming, tests, writing and revision. The automated review of \href{https://certxiv.org/abs/certxiv:2612.00087v1}{version 1} informed these revisions. The computational checks do not constitute human peer review.
+}
+{\footnotesize\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2.4pt}
+\setlength{\parskip}{0pt}
+\bibitem{strickley} Strickley JD, Messerschmidt JL, Awad ME, et al. Immunity to commensal papillomaviruses protects against skin cancer. \emph{Nature} 575, 519--522 (2019). \href{https://doi.org/10.1038/s41586-019-1719-9}{\texttt{10.1038/s41586-019-1719-9}}.
+\bibitem{lazic} Lazic SE. The problem of pseudoreplication in neuroscientific studies: is it affecting your analysis? \emph{BMC Neurosci} 11, 5 (2010). \href{https://doi.org/10.1186/1471-2202-11-5}{\texttt{10.1186/1471-2202-11-5}}.
+\bibitem{hoeffding} Hoeffding W. A Class of Statistics with Asymptotically Normal Distribution. \emph{The Annals of Mathematical Statistics} 19, 293--325 (1948). \href{https://doi.org/10.1214/aoms/1177730196}{\texttt{10.1214/aoms/1177730196}}.
+\bibitem{welch} Welch BL. The generalization of 'Student's' problem when several different population variances are involved. \emph{Biometrika} 34, 28--35 (1947). \href{https://doi.org/10.1093/biomet/34.1-2.28}{\texttt{10.1093/biomet/34.1-2.28}}.
+\bibitem{delong} DeLong ER, DeLong DM, Clarke-Pearson DL. Comparing the areas under two or more correlated receiver operating characteristic curves: A nonparametric approach. \emph{Biometrics} 44, 837--845 (1988). \href{https://doi.org/10.2307/2531595}{\texttt{10.2307/2531595}}.
+\bibitem{xu} Xu J. On the bias in the AUC variance estimate. \emph{Pattern Recognition Letters} 178, 62--68 (2024). \href{https://doi.org/10.1016/j.patrec.2023.12.012}{\texttt{10.1016/j.patrec.2023.12.012}}.
+\bibitem{comment} Lambert PF, M\"unger K, R\"osl F, et al. Beta human papillomaviruses and skin cancer. \emph{Nature} 588, E20--E21 (2020). \href{https://doi.org/10.1038/s41586-020-3023-0}{\texttt{10.1038/s41586-020-3023-0}}.
+\bibitem{reply} Strickley JD, Messerschmidt JL, Jenson AB, et al. Reply to: Beta human papillomaviruses and skin cancer. \emph{Nature} 588, E22--E23 (2020). \href{https://doi.org/10.1038/s41586-020-3024-z}{\texttt{10.1038/s41586-020-3024-z}}.
+\bibitem{son} Son HG, Ha DT, Xia Y, et al. Commensal papillomavirus immunity preserves the homeostasis of highly mutated normal skin. \emph{Cancer Cell} 43, 36--48.e10 (2025). \href{https://doi.org/10.1016/j.ccell.2024.11.013}{\texttt{10.1016/j.ccell.2024.11.013}}.
+\bibitem{andresen} Andresen NE, Son HG, Joh JJ, et al. Virome antigens as triggers for immune recognition of mutant clones in normal tissues. \emph{JCI Insight} 11, e203484 (2026). \href{https://doi.org/10.1172/jci.insight.203484}{\texttt{10.1172/jci.insight.203484}}.
+\bibitem{dorfer} Dorfer S, Strasser K, Schr\"ockenfuchs G, et al. Mus musculus papillomavirus 1 is a key driver of skin cancer development upon immunosuppression. \emph{American Journal of Transplantation} 21, 525--539 (2021). \href{https://doi.org/10.1111/ajt.16358}{\texttt{10.1111/ajt.16358}}.
+\bibitem{tracking} Avdieiev S, Tordesillas L, Prieto K, et al. In Vivo Tracking of Clonal Dynamics in UV-Induced Skin Carcinogenesis Reveals Tumor Development from Goliath Clades. \emph{Cancer Res} 86, 6090--6106 (2026). \href{https://doi.org/10.1158/0008-5472.CAN-25-3790}{\texttt{10.1158/0008-5472.CAN-25-3790}}.
+\bibitem{software} Maciejewski T. Papillomavirus and skin cancer surveillance in mice: lesion timing and burden analysis software. \emph{Zenodo, software v1.0.0} (2026). \href{https://doi.org/10.5281/zenodo.25170277}{\texttt{10.5281/zenodo.25170277}}.
+\end{thebibliography}
+}
+\end{document}
