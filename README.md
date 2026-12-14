@@ -40,3 +40,7 @@ For **source-level reproduction**, obtain the three source workbooks under their
 The original animal measurements came from [Strickley et al. (2019)](https://doi.org/10.1038/s41586-019-1719-9) and [Andresen et al. (2026)](https://doi.org/10.1172/jci.insight.203484). Please cite those sources and the [archived software version](https://doi.org/10.5281/zenodo.25170277). See [CITATION.cff](CITATION.cff).
 
 Original code is available under the [MIT license](LICENSE). Numerical material has separate terms. AI tools assisted with source review, software development, analysis, tests and documentation. This is research software, with no claim of clinical validation or external peer review.
+
+## Offline journal check
+
+On the main branch, run `python -S -B verify.py` with Python 3.12 and its standard library. This checks the contrasts from aggregate moments, verifies the intervals by numerical integration and checks the label-reassignment arithmetic, turnover limits and microscopy counts. Rebuilding the weekly trajectories and enumerating the label assignments requires the separate source-level run described above. The v1.0.0 archive contains the underlying analysis.
